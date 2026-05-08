@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "author": "Aldy Putra Manurung",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -66.6,
+      "left": -29.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -205.2,
+      "left": 119,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 151.6,
+      "left": 249.6,
+      "attrs": {}
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid1",
+      "top": -89.05,
+      "left": -361.36,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "led1:A",
+      "uno:4",
+      "purple",
+      [
+        "v0"
+      ]
+    ],
+    [
+      "led1:C",
+      "uno:GND.1",
+      "green",
+      [
+        "v19.2",
+        "h-76.4"
+      ]
+    ],
+    [
+      "servo1:V+",
+      "uno:5V",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo1:GND",
+      "uno:GND.3",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "servo1:PWM",
+      "uno:3",
+      "green",
+      [
+        "h-9.6",
+        "v48.2",
+        "h201.6",
+        "v-364.8",
+        "h-240"
+      ]
+    ],
+    [
+      "rfid1:3.3V",
+      "uno:3.3V",
+      "green",
+      [
+        "h-38.4",
+        "v230.4",
+        "h489.6"
+      ]
+    ],
+    [
+      "rfid1:GND",
+      "uno:GND.2",
+      "black",
+      [
+        "h-67.2",
+        "v288",
+        "h566.4"
+      ]
+    ],
+    [
+      "rfid1:RST",
+      "uno:9",
+      "green",
+      [
+        "h-38.4",
+        "v-220.8",
+        "h508.8",
+        "v115.2",
+        "h9.6"
+      ]
+    ],
+    [
+      "rfid1:SDA",
+      "uno:10",
+      "magenta",
+      [
+        "h-19.2",
+        "v-86.4",
+        "h480",
+        "v48",
+        "h19.2"
+      ]
+    ],
+    [
+      "rfid1:SCK",
+      "uno:13",
+      "blue",
+      [
+        "h-28.8",
+        "v-124.8",
+        "h470.4"
+      ]
+    ],
+    [
+      "rfid1:MOSI",
+      "uno:11",
+      "red",
+      [
+        "h-67.2",
+        "v-153.6",
+        "h518.4"
+      ]
+    ],
+    [
+      "rfid1:MISO",
+      "uno:12",
+      "orange",
+      [
+        "h-115.2",
+        "v-220.8",
+        "h38.4"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
