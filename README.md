@@ -1,43 +1,43 @@
-# RFID Smart Lock System
+# Kunci pintu berbasis RFID
 
-## Project Overview
+## Gambaran umum
 
-RFID Smart Lock System adalah proyek sistem kunci pintu otomatis berbasis RFID menggunakan Arduino Uno, modul RFID MFRC522, motor servo, dan LED indikator.
+Kunci pintu berbasis RFID adalah proyek sistem kunci pintu otomatis berbasis RFID menggunakan Arduino Uno, modul RFID MFRC522, motor servo, dan LED indikator.
 
 Sistem ini bekerja dengan membaca UID dari kartu RFID, lalu membandingkannya dengan UID yang sudah ditentukan di dalam program. Jika UID kartu sesuai, maka sistem akan memberikan akses dengan menyalakan LED dan menggerakkan servo sebagai simulasi membuka kunci pintu. Jika UID tidak sesuai, maka akses akan ditolak dan pintu tetap dalam kondisi terkunci.
 
-Proyek ini dibuat sebagai simulasi dasar sistem kontrol akses yang dapat diterapkan pada smart door lock, sistem keamanan ruangan, sistem absensi, dan sistem akses berbasis kartu RFID.
+Proyek ini dibuat sebagai simulasi dasar sistem kontrol akses yang dapat diterapkan pada kunci pintu otomatis, sistem keamanan ruangan, sistem absensi, dan sistem akses berbasis kartu RFID.
 
 ---
 
-## Features
+## Fitur
 
 - Membaca UID kartu RFID menggunakan modul MFRC522
 - Membandingkan UID kartu dengan UID yang sudah terdaftar
 - Mengontrol servo sebagai simulasi kunci pintu
 - LED sebagai indikator akses diterima
 - Menampilkan status akses melalui Serial Monitor
-- Dapat dijalankan menggunakan Wokwi Simulator
-- Cocok sebagai proyek dasar embedded system dan access control system
+- Dapat dijalankan menggunakan simulator Wokwi
+- Cocok sebagai proyek dasar sistem tertanam dan kendali akses
 
 ---
 
-## Components Used
+## Komponen
 
-| Component | Description |
+| Komponen | Keterangan |
 |---|---|
 | Arduino Uno | Mikrokontroler utama |
-| MFRC522 RFID Reader | Modul pembaca kartu RFID |
-| RFID Card/Tag | Kartu akses |
-| Servo Motor | Aktuator simulasi kunci pintu |
+| Pembaca RFID MFRC522 | Modul pembaca kartu RFID |
+| Kartu atau tag RFID | Kartu akses |
+| Motor servo | Aktuator simulasi kunci pintu |
 | LED | Indikator akses diterima |
-| Jumper Wires | Penghubung rangkaian |
+| Kabel penghubung | Penghubung rangkaian |
 
 ---
 
-## Pin Configuration
+## Konfigurasi pin
 
-| Component | Arduino Pin |
+| Komponen | Pin Arduino |
 |---|---|
 | RFID SDA | D10 |
 | RFID RST | D9 |
@@ -46,15 +46,15 @@ Proyek ini dibuat sebagai simulasi dasar sistem kontrol akses yang dapat diterap
 | RFID MISO | D12 |
 | RFID 3.3V | 3.3V |
 | RFID GND | GND |
-| Servo Signal | D3 |
+| Sinyal servo | D3 |
 | Servo VCC | 5V |
 | Servo GND | GND |
-| LED Anode | D4 |
-| LED Cathode | GND |
+| Anoda LED | D4 |
+| Katoda LED | GND |
 
 ---
 
-## How It Works
+## Cara kerja
 
 Sistem membaca UID dari kartu RFID menggunakan modul MFRC522. UID tersebut kemudian dibandingkan dengan UID yang sudah terdaftar di dalam program.
 
@@ -64,11 +64,11 @@ Jika UID tidak sesuai, akses ditolak dan servo tetap berada pada posisi terkunci
 
 ---
 
-## Program Logic
+## Logika program
 
 ```cpp
 if (cardID == "11223344") {
-  Serial.println("Authorized Access");
+  Serial.println("Pembuatized Access");
 
   digitalWrite(LED_PIN, HIGH);
 
@@ -92,7 +92,7 @@ Kode di atas digunakan untuk mengecek apakah UID kartu sesuai dengan UID yang su
 
 ---
 
-## Important Note
+## Catatan penting
 
 UID berikut masih berupa contoh:
 
@@ -102,7 +102,7 @@ if (cardID == "11223344")
 
 Untuk menggunakan kartu RFID asli atau kartu RFID di Wokwi, jalankan simulasi terlebih dahulu lalu lihat UID yang muncul di Serial Monitor.
 
-Contoh output:
+Contoh keluaran:
 
 ```text
 Detected UID : A1B2C3D4
@@ -116,9 +116,9 @@ if (cardID == "A1B2C3D4")
 
 ---
 
-## Libraries Used
+## Pustaka
 
-Library yang digunakan pada proyek ini:
+Pustaka yang digunakan pada proyek ini:
 
 ```cpp
 #include <SPI.h>
@@ -126,15 +126,15 @@ Library yang digunakan pada proyek ini:
 #include <Servo.h>
 ```
 
-| Library | Function |
+| Pustaka | Fungsi |
 |---|---|
-| SPI | Komunikasi antara Arduino dan RFID module |
+| SPI | Komunikasi antara Arduino dan modul RFID |
 | MFRC522 | Membaca UID kartu RFID |
 | Servo | Mengontrol motor servo |
 
 ---
 
-## File Structure
+## Struktur berkas
 
 ```text
 RFID-SmartLock-System/
@@ -147,7 +147,7 @@ RFID-SmartLock-System/
 
 ---
 
-## Expected Output
+## Keluaran yang diharapkan
 
 Saat sistem pertama kali berjalan, Serial Monitor akan menampilkan:
 
@@ -165,7 +165,7 @@ Detected UID : XXXXXXXX
 Jika kartu terdaftar:
 
 ```text
-Authorized Access
+Pembuatized Access
 Door Locked Again
 ```
 
@@ -177,36 +177,21 @@ Unauthorized Card
 
 ---
 
-## Project Purpose
+## Tujuan proyek
 
 Tujuan dari proyek ini adalah untuk memahami konsep dasar sistem kontrol akses berbasis RFID, komunikasi SPI, pembacaan UID kartu, serta penggunaan servo sebagai aktuator kunci otomatis.
 
 Proyek ini juga dapat menjadi dasar pengembangan sistem keamanan yang lebih kompleks seperti:
 
-- Smart door lock
+- Kunci pintu otomatis
 - Sistem absensi RFID
-- Access control room
+- Kendali akses ruangan
 - Sistem keamanan laboratorium
-- IoT-based door monitoring system
+- Pemantauan pintu berbasis IoT
 
 ---
 
-## Author
+## Pembuat
 
 **Aldy Putra Manurung**  
-Electrical Engineering Student  
-
-Interested in:
-
-- Internet of Things
-- Embedded Systems
-- Arduino Projects
-- Sensor Integration
-- Real-Time Monitoring Systems
-- Smart Automation System
-
----
-
-## Repository Description
-
-RFID-based smart door lock system using Arduino Uno, MFRC522 RFID reader, servo motor, and LED indicator.
+Mahasiswa Teknik Elektro dengan minat pada IoT, sistem tertanam, integrasi sensor, pemantauan waktu nyata, dan otomasi berbasis Arduino.
