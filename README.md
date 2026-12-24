@@ -58,7 +58,7 @@ Proyek ini dibuat sebagai simulasi dasar sistem kontrol akses yang dapat diterap
 
 Sistem membaca UID dari kartu RFID menggunakan modul MFRC522. UID tersebut kemudian dibandingkan dengan UID yang sudah terdaftar di dalam program.
 
-Jika UID sesuai, LED akan menyala dan servo bergerak ke posisi 90° sebagai simulasi pintu terbuka. Setelah beberapa detik, servo kembali ke posisi 0° sebagai kondisi terkunci.
+Jika UID sesuai, LED akan menyala dan servo bergerak ke posisi 90° sebagai simulasi pintu terbuka. Setelah empat detik, servo kembali ke posisi 0° sebagai kondisi terkunci.
 
 Jika UID tidak sesuai, akses ditolak dan servo tetap berada pada posisi terkunci.
 
@@ -68,7 +68,7 @@ Jika UID tidak sesuai, akses ditolak dan servo tetap berada pada posisi terkunci
 
 ```cpp
 if (cardID == "11223344") {
-  Serial.println("Pembuatized Access");
+  Serial.println("Authorized Access");
 
   digitalWrite(LED_PIN, HIGH);
 
@@ -139,7 +139,8 @@ Pustaka yang digunakan pada proyek ini:
 ```text
 RFID-SmartLock-System/
 │
-├── rfid_smartlock_system.ino
+├── sketsa.ino
+├── diagram.png
 ├── diagram.json
 ├── libraries.txt
 └── README.md
@@ -162,14 +163,14 @@ Jika kartu terdeteksi:
 Detected UID : XXXXXXXX
 ```
 
-Jika kartu terdaftar:
+Jika kartu terdaftar, akses diterima dan kunci menutup kembali. Pesan berikut mengikuti keluaran asli [program Arduino](sketsa.ino) pada 9.600 baud.
 
 ```text
-Pembuatized Access
+Authorized Access
 Door Locked Again
 ```
 
-Jika kartu tidak terdaftar:
+Jika kartu tidak terdaftar, akses ditolak dan servo tetap di posisi terkunci.
 
 ```text
 Unauthorized Card
